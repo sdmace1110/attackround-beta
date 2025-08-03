@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Attack Round Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Initial splash/login screen with character input form -->
+    <div id="splash-screen" class="splash-container">
+        <div class="form-container glass-morph">
+            <h1>D&D Round Tracker</h1>
+            <form id="character-form">
+                <div class="input-group">
+                    <label for="character-name">Character Name*</label>
+                    <input type="text" id="character-name" name="characterName" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="max-hps">Max HP*</label>
+                    <input type="number" id="max-hps" name="maxHps" min="1" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="current-hps">Current HP (leave blank if same as max)</label>
+                    <input type="number" id="current-hps" name="currentHps" min="0">
+                </div>
+                
+                <div class="input-group">
+                    <label for="num-attacks">Number of Physical Attacks*</label>
+                    <input type="number" id="num-attacks" name="numOfAttacks" min="1" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="base-damage">Base Damage*</label>
+                    <input type="number" id="base-damage" name="baseDamage" min="1" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="character-type">Character Type*</label>
+                    <select id="character-type" name="type" required>
+                        <option value="">Select Type</option>
+                        <option value="player">Player</option>
+                        <option value="npc">NPC</option>
+                        <option value="mob">Monster/Mob</option>
+                    </select>
+                </div>
+                
+                <div class="input-group" id="player-name-group" style="display: none;">
+                    <label for="player-name">Player Name*</label>
+                    <input type="text" id="player-name" name="playerName">
+                </div>
+                
+                <div class="input-group">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+                
+                <button type="submit">Add Character</button>
+                
+                <div class="file-controls">
+                    <button type="button" id="load-file-btn">Load from File</button>
+                    <button type="button" id="clear-all-btn">Clear All</button>
+                    <button type="button" id="download-data-btn">Download Data</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Character cards container -->
+        <div class="characters-container">
+            <div class="character-grid" id="players-grid">
+                <h2 class="grid-title player-title">
+                    Players
+                    <button class="collapse-arrow" data-target="players-grid" aria-label="Toggle Players">
+                        <span class="arrow">▼</span>
+                    </button>
+                </h2>
+            </div>
+            <div class="character-grid" id="npcs-grid">
+                <h2 class="grid-title npc-title">
+                    NPCs
+                    <button class="collapse-arrow" data-target="npcs-grid" aria-label="Toggle NPCs">
+                        <span class="arrow">▼</span>
+                    </button>
+                </h2>
+            </div>
+            <div class="character-grid" id="mobs-grid">
+                <h2 class="grid-title mob-title">
+                    Monsters
+                    <button class="collapse-arrow" data-target="mobs-grid" aria-label="Toggle Monsters">
+                        <span class="arrow">▼</span>
+                    </button>
+                </h2>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button id="start-game-btn" class="start-game-btn" style="display: none;">Start Game</button>
+        </div>
+    </div>
+    
+    <!-- Main game screen (initially hidden) -->
+    <div id="game-screen" class="game-container" style="display: none;">
+        <!-- Sticky navigation -->
+        <nav class="sticky-nav glass-morph">
+            <div class="nav-controls">
+                <div class="nav-main-controls">
+                    <button id="add-character-btn">Add Character</button>
+                    <button id="set-initiatives-btn">Set Initiatives</button>
+                    <div class="round-display">
+                        <span>Round: </span>
+                        <span id="round-counter">1</span>
+                    </div>
+                </div>
+                <div class="initiative-display">
+                    <span>Initiative: </span>
+                    <span id="current-initiative">-</span>
+                    <button id="cycle-initiative-btn">Next</button>
+                </div>
+                <button id="nav-hamburger-btn" class="nav-hamburger" aria-label="Toggle Navigation">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Game character grids -->
+        <div class="game-characters-container">
+            <div class="character-grid" id="game-players-grid">
+                <h2 class="grid-title player-title">Players</h2>
+            </div>
+            <div class="character-grid" id="game-npcs-grid">
+                <h2 class="grid-title npc-title">NPCs</h2>
+            </div>
+            <div class="character-grid" id="game-mobs-grid">
+                <h2 class="grid-title mob-title">Monsters</h2>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Initiative Modal -->
+    <div id="initiative-modal" class="modal" style="display: none;">
+        <div class="modal-content glass-morph">
+            <div class="modal-header">
+                <h3>Set Initiative Values</h3>
+                <button class="modal-close" id="close-initiative-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Set initiative values for all characters. Higher values go first in combat.</p>
+                <div id="initiative-list" class="initiative-list">
+                    <!-- Initiative inputs will be populated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="modal-btn tertiary" id="roll-initiatives-btn">Auto Roll (1d20)</button>
+                <button type="button" class="modal-btn secondary" id="cancel-initiatives-btn">Cancel</button>
+                <button type="button" class="modal-btn primary" id="save-initiatives-btn">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Round Completion Banner -->
+    <div id="round-completion-banner" class="round-banner" style="display: none;">
+        <div class="banner-content">
+            <h2 id="banner-text">Round Complete</h2>
+        </div>
+    </div>
+    
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

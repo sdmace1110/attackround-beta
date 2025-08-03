@@ -1,0 +1,73 @@
+{
+    "players": [
+        {
+            "characterName": "Aragorn",
+            "playerName": "John",
+            "maxHps": 85,
+            "currentHps": 85,
+            "numOfAttacks": 2,
+            "baseDamage": 8,
+            "notes": "Ranger with dual wielding",
+            "initiative": 15
+        },
+        {
+            "characterName": "Gandalf",
+            "playerName": "Sarah",
+            "maxHps": 60,
+            "currentHps": 55,
+            "numOfAttacks": 1,
+            "baseDamage": 6,
+            "notes": "Wizard with staff",
+            "initiative": 12
+        }
+    ],
+    "npcs": [
+        {
+            "characterName": "Merchant Tom",
+            "maxHps": 25,
+            "currentHps": 25,
+            "numOfAttacks": 1,
+            "baseDamage": 3,
+            "notes": "Friendly trader",
+            "initiative": 8
+        },
+        {
+            "characterName": "Guard Captain",
+            "maxHps": 45,
+            "currentHps": 40,
+            "numOfAttacks": 2,
+            "baseDamage": 6,
+            "notes": "City watch leader",
+            "initiative": 14
+        }
+    ],
+    "mobs": [
+        {
+            "characterName": "Orc Warrior",
+            "maxHps": 35,
+            "currentHps": 35,
+            "numOfAttacks": 2,
+            "baseDamage": 5,
+            "notes": "Aggressive melee fighter",
+            "initiative": 10
+        },
+        {
+            "characterName": "Goblin Scout",
+            "maxHps": 20,
+            "currentHps": 15,
+            "numOfAttacks": 1,
+            "baseDamage": 4,
+            "notes": "Fast and sneaky",
+            "initiative": 16
+        },
+        {
+            "characterName": "Troll",
+            "maxHps": 120,
+            "currentHps": 120,
+            "numOfAttacks": 3,
+            "baseDamage": 12,
+            "notes": "Large and powerful",
+            "initiative": 6
+        }
+    ]
+}
